@@ -2,9 +2,6 @@
 
 This document describes the main user stories for DriveLink, grouped by user role and implementation status.
 
-- [x] Implemented and manually verified.
-- [ ] Planned for a future release.
-
 ## 1. Elev (Student)
 
 ### Account and Discovery
@@ -14,6 +11,7 @@ This document describes the main user stories for DriveLink, grouped by user rol
 - [x] Ca elev, vreau să pot vizualiza școlile de șoferi înregistrate, inclusiv informațiile despre locație, astfel încât să găsesc o școală potrivită.
 - [x] Ca elev, vreau să văd instructorii asociați unei școli și informațiile despre vehiculele lor, astfel încât să aleg un instructor.
 - [x] Ca elev, vreau să pot consulta disponibilitatea instructorilor, astfel încât să aleg un interval liber.
+- [x] Ca elev, vreau să pot filtra instructorii după locație, transmisie și disponibilitate, astfel încât să găsesc mai ușor instructorul potrivit.
 
 ### Lesson Bookings
 
@@ -23,13 +21,10 @@ This document describes the main user stories for DriveLink, grouped by user rol
 
 ### Planned Improvements
 
-- [ ] Ca elev, vreau să pot filtra instructorii după locație, transmisie și disponibilitate, astfel încât să găsesc mai ușor instructorul potrivit.
 - [ ] Ca elev, vreau să văd recenziile și ratingurile instructorilor, astfel încât să pot lua o decizie informată.
 - [ ] Ca elev, vreau să văd prețurile și itinerariul lecțiilor, astfel încât să cunosc detaliile înainte de rezervare.
 - [ ] Ca elev, vreau să primesc notificări automate pentru confirmări, anulări și reamintiri, astfel încât să nu uit programările.
 - [ ] Ca elev, vreau să comunic cu instructorul printr-un chat integrat, astfel încât să discut detaliile lecțiilor.
-- [ ] Ca elev, vreau să văd progresul și activitățile planificate pentru fiecare lecție, astfel încât să mă pregătesc mai bine.
-- [ ] Ca elev, vreau să accesez chestionare teoretice, astfel încât să mă pregătesc pentru examenul auto.
 
 ## 2. Instructor
 
@@ -47,7 +42,6 @@ This document describes the main user stories for DriveLink, grouped by user rol
 - [ ] Ca instructor, vreau să definesc itinerariul și conținutul lecțiilor, astfel încât elevii să știe ce vor exersa.
 - [ ] Ca instructor, vreau să primesc notificări automate pentru programări și modificări, astfel încât să fiu informat.
 - [ ] Ca instructor, vreau să primesc plăți online și să emit chitanțe, astfel încât să-mi gestionez veniturile.
-- [ ] Ca instructor, vreau să pot urmări progresul elevilor, astfel încât să adaptez lecțiile nevoilor lor.
 - [ ] Ca instructor, vreau să primesc recenzii și evaluări, astfel încât să-mi îmbunătățesc serviciile.
 
 ## 3. Școală de șoferi (Administrator)
@@ -63,9 +57,3 @@ This document describes the main user stories for DriveLink, grouped by user rol
 ### Planned Improvements
 
 - [ ] Ca administrator al școlii, vreau să văd statistici despre lecțiile desfășurate, venituri și feedback, astfel încât să pot lua decizii informate.
-- [ ] Ca administrator al școlii, vreau să generez rapoarte despre activitatea instructorilor, astfel încât să pot evalua performanța școlii.
-- [ ] Ca administrator al școlii, vreau să gestionez informațiile suplimentare despre elevi și instructori, astfel încât să centralizez activitatea școlii.
-
----
-
-**Note:** Implemented stories describe functionality available in the current DriveLink MVP. Planned stories represent potential improvements and are not currently available in the application.
