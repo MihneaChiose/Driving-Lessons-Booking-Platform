@@ -1,0 +1,32 @@
+# Dependencies
+**/node_modules/
+
+# Environment files (keep safe examples)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Build output and test artifacts
+**/dist/
+**/dist-ssr/
+**/coverage/
+**/test-results/
+**/playwright-report/
+
+# Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+
+# Editors and operating systems
+.idea/
+.DS_Store
+Thumbs.db

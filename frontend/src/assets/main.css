@@ -1,0 +1,15 @@
+@import './base.css';
+
+/* Nu fortam layout global pe #app, altfel stricam toate paginile */
+#app {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+/* Linkuri - ok sa ramana */
+a {
+  text-decoration: none;
+  transition: 0.2s;
+}
