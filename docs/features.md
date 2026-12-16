@@ -1,91 +1,189 @@
-# Product Features
+# DriveLink – Product Features
+
+This document describes the functionality available in DriveLink and the features planned for future releases.
+
+## 1. User Management and Authentication
+
+### Implemented
+
+- Student account registration and authentication.
+- Driving instructor account registration and authentication.
+- Driving school administrator account registration and authentication.
+- Role-based access for students, instructors, and school administrators.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Validation of required and optional registration fields.
+- Separate account management for driving schools and regular users.
+
+### Planned
+
+- User profile editing.
+- Profile pictures and additional personal information.
+- Account recovery and password reset functionality.
+
+## 2. Driving School and Instructor Discovery
+
+### Implemented
+
+- Students can browse registered driving schools.
+- Students can view driving school information, including location.
+- Students can view instructors associated with a driving school.
+- Instructor profiles display relevant information such as name, vehicle details, and availability.
+- Instructors can register with an existing driving school.
+- School administrators can approve, reject, and remove instructor associations.
+
+### Planned
+
+- Advanced instructor search and filtering.
+- Filtering by location, vehicle transmission, price, and availability.
+- Sorting instructors by ratings and other criteria.
+- Extended instructor profiles and professional descriptions.
+
+## 3. Scheduling and Booking System
+
+### Implemented
+
+- Instructors can configure their working days and working hours.
+- Students can view instructor availability.
+- Available lesson slots are calculated based on instructor schedules and existing bookings.
+- Students can book available driving lesson slots.
+- Booking information is stored persistently in the SQLite database.
+- Students can view their upcoming bookings.
+- Students can cancel their own future bookings.
+- Instructors can view their assigned bookings.
+- Instructors can cancel their own future bookings.
+- Instructor availability is updated when bookings are created or cancelled.
+- School administrators can view bookings associated with their instructors.
+
+### Planned
+
+- Booking rescheduling.
+- Booking confirmation workflows involving instructors.
+- Completed lesson history.
+- Lesson progress tracking.
+
+## 4. Driving Instructor and Vehicle Management
+
+### Implemented
+
+- Instructor registration with vehicle information.
+- Vehicle model and transmission details.
+- Optional vehicle registration number and manufacturing year.
+- Instructor working schedule configuration.
+- Driving school approval workflow for instructors.
+- School administrators can manage instructor associations.
+
+### Planned
+
+- Multiple vehicles per instructor.
+- Detailed vehicle information and document management.
+- Vehicle maintenance and availability tracking.
+
+## 5. School Administration Dashboard
+
+### Implemented
+
+- Dedicated dashboard for school administrators.
+- View instructors associated with the authenticated school.
+- View pending instructor requests.
+- Approve or reject instructor registration requests.
+- Remove instructors from the school's associated instructor list.
+- View bookings associated with the school's instructors.
+- School-specific data access through authenticated API endpoints.
+
+### Planned
+
+- Student management tools.
+- Advanced administrative controls.
+- School activity statistics.
+- Reports covering lessons and instructor activity.
+
+## 6. Notifications and Communication
+
+### Current Status
+
+Automated notification services and integrated messaging are not currently implemented.
+
+### Planned
+
+- Booking confirmation notifications.
+- Booking cancellation notifications.
+- Automatic lesson reminders.
+- In-app notifications.
+- Communication between students and instructors.
+- Integrated chat functionality.
+
+## 7. Payments and Billing
+
+### Current Status
+
+Online payments and billing functionality are not currently implemented.
+
+### Planned
+
+- Online payments for driving lessons.
+- Integration with payment providers such as Stripe or PayPal.
+- Payment history.
+- Digital receipts.
+- Instructor payment reports.
+
+## 8. Reviews and Ratings
+
+### Current Status
+
+The review and rating system is not currently implemented.
+
+### Planned
+
+- Students can review instructors after completed lessons.
+- Instructor rating system.
+- Written feedback and reviews.
+- Rating-based instructor filtering.
+
+## 9. Security and Data Protection
+
+### Implemented
+
+- Password hashing using bcrypt.
+- JWT token validation.
+- Role-based API authorization.
+- Protection against unauthorized access to role-specific endpoints.
+- Ownership checks when students and instructors cancel bookings.
+- School-specific filtering for administrative data.
+- SQLite persistent database storage.
+- Data persistence verified after backend restart.
+
+### Planned
+
+- Automated database backups.
+- Account deletion and personal data management.
+- Additional privacy and data protection controls.
+- Expanded automated security testing.
+
+## 10. Analytics and Reporting
+
+### Current Status
+
+Advanced analytics and reporting functionality is not currently implemented.
+
+### Planned
+
+- Instructor activity reports.
+- Driving school statistics.
+- Booking and lesson statistics.
+- Student learning progress reports.
+- Administrative performance dashboards.
+
+## 11. Future Enhancements
+
+Potential improvements for future releases include:
+
+- Google Calendar integration.
+- Online theoretical driving exam questionnaires.
+- Student progress tracking and gamification.
+- Advanced scheduling and availability management.
+- Additional integrations and reporting capabilities.
 
 ---
 
-## 1. User Management
-
-- Elevii și instructorii își pot crea conturi și se pot autentifica în siguranță.
-- Rolurile sunt diferențiate (Elev / Instructor / Administrator).
-- Utilizatorii își pot actualiza profilul (date personale, poză, număr de telefon etc..).
-- Parolele sunt criptate, iar autentificarea se face prin e-mail.
-
----
-
-## 2. Filtrarea si Gasirea de Instructori
-
-- Elevii pot căuta instructori disponibili pe baza unor filtre:
-  - Locație
-  - Tip de transmisie (manuală / automată)
-  - Preț per oră
-  - Disponibilitate în calendar
-  - Rating din recenziile altor elevi
-- Rezultatele pot fi sortate (preț / rating)
-- Fiecare instructor are o pagină de profil cu informații detaliate și recenzii.
-
----
-
-## 3. Scheduling & Booking System
-
-- Elevii pot vizualiza calendarul disponibilității unui instructor.
-- Pot rezerva ore direct din aplicație, în funcție de sloturile libere.
-- Instructorii pot aproba, refuza sau reprograma cererile de sesiuni.
-- Se trimit notificări automate prin e-mail/aplicație pentru confirmări și anulări.
-- Elevii pot vedea istoricul sesiunilor programate și completate.
-
----
-
-## 4. Payments & Billing
-
-- Sistemul permite elevilor să efectueze plăți online pentru orele de condus.
-- Instructorii pot emite chitanțe sau rapoarte pentru sesiunile finalizate.
-- Integrare cu platforme de plată (ex: Stripe, Revolut, PayPal – opțional).
-- Istoric al plăților și transparență totală pentru ambele părți.
-
----
-
-## 5. Reviews & Ratings
-
-- După fiecare sesiune finalizată, elevul poate oferi feedback și rating instructorului.
-- Instructorii pot vedea statistici despre performanța și satisfacția elevilor.
-- Recenziile contribuie la ordinea afișării în căutări (filtrare după rating).
-
----
-
-## 6. Smart Notifications & Reminders
-
-- Notificări automate pentru confirmări, modificări și anulări de sesiuni.
-- Remindere zilnice înainte de fiecare oră programată.
-
----
-
-## 7. Admin Dashboard
-
-- Administratorii școlii pot gestiona instructorii și elevii înregistrați.
-- Vizualizează rapoarte despre activitate, număr de ore predate, plăți și feedback.
-
----
-
-## 8. Analytics & Reports
-
-- Instructorii pot vizualiza rapoarte despre ore predate, venituri și feedback mediu.
-- Elevii pot urmări progresul lor (număr de ore finalizate, scoruri de evaluare).
-- Adminii pot genera statistici despre performanța generală a școlii.
-
----
-
-## 9. Security & Data Protection
-
-- Autentificare sigură și criptare a datelor sensibile.
-- Respectarea normelor GDPR pentru stocarea datelor personale.
-- Backup automat și posibilitatea de ștergere a contului la cerere.
-
----
-
-## 10. Future Enhancements (v2.0 ideas)
-
-- Chat integrat între elevi și instructori.
-- Integrare cu Google Calendar / Apple Calendar.
-- Modul de testare teoretică (chestionare online pentru examen).
-- Gamificare (insigne pentru progresul elevilor).
-
----
+**Implementation Status:** This document distinguishes functionality implemented in the current MVP from planned improvements. Features listed under the Planned sections are not part of the current application unless explicitly stated otherwise.
