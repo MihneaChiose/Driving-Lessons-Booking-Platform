@@ -25,8 +25,6 @@ DriveLink supports three account roles:
 
 The application uses JSON Web Tokens (JWT) for authenticated requests and `bcrypt` for password hashing. Access to application pages and backend operations is restricted according to the authenticated account's role.
 
-![DriveLink login page](./screenshots/login-page.png)
-
 ### 🎓 Student Workspace
 
 Students can discover driving schools and manage their upcoming lessons.
