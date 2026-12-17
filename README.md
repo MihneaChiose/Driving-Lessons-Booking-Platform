@@ -2,11 +2,7 @@
 
 **DriveLink** is a full-stack web application designed to simplify driving lesson management and booking. It connects students, driving instructors, and driving schools through a single platform.
 
-Students can explore driving schools, compare available instructors, check lesson availability, and book driving sessions. Instructors can provide their working schedule and vehicle information, while driving-school administrators can review instructor applications, manage their instructor teams, and monitor bookings.
-
-The current implementation focuses on the core booking workflow, account management, and role-based access control.
-
-![DriveLink login screen](./screenshots/login-screen.png)
+Students can explore driving schools, compare available instructors, check lesson availability, and book/cancel driving sessions. Instructors can provide their working schedule and vehicle information, while driving-school administrators can review instructor applications, manage their instructor teams, and monitor bookings.
 
 ## ✨ Features
 
@@ -15,10 +11,21 @@ The current implementation focuses on the core booking workflow, account managem
 DriveLink supports three account roles:
 
 - **Student** — creates an account to find driving schools and book lessons.
+
+![Student authentification screen](./screenshots/student-authetification.png)
+
 - **Instructor** — registers with a driving school and provides professional and vehicle information.
+
+![Instructor authentification screen](./screenshots/instructor-authetification.png)
+
 - **School Administrator** — creates and manages a driving-school account.
 
+![School authentification screen](./screenshots/school-authetification.png)
+
+
 The application uses JSON Web Tokens (JWT) for authenticated requests and `bcrypt` for password hashing. Access to application pages and backend operations is restricted according to the authenticated account's role.
+
+![DriveLink login page](./screenshots/login-page.png)
 
 ### 🎓 Student Workspace
 
@@ -99,8 +106,6 @@ The main booking lifecycle is:
 
 ## 🧱 Application Architecture
 
-DriveLink follows a client-server architecture with a Vue frontend and an Express REST API.
-
 ### Frontend
 
 The frontend is a Vue 3 single-page application written in TypeScript. Vue Router manages navigation between authentication pages and the role-specific workspaces.
@@ -137,20 +142,6 @@ The frontend sends API requests to the Express backend. For authenticated operat
 The backend validates the token, checks the account type and role where required, and performs the requested operation against the SQLite database.
 
 The frontend and backend run as separate Node.js applications, each with its own dependencies and environment configuration.
-
-### Local Development Configuration
-
-The default local configuration is:
-
-| Setting                     | Value                              |
-| --------------------------- | ---------------------------------- |
-| Backend API                 | `http://localhost:5000`            |
-| Backend health check        | `http://localhost:5000/api/health` |
-| Frontend development server | `http://localhost:5173`            |
-| Database                    | SQLite                             |
-| Database file               | `backend/drivelink.db`             |
-
-The backend port can be configured through `PORT` in `backend/.env`. The frontend API address can be configured through `VITE_API_BASE_URL` in `frontend/.env`.
 
 ## 🚀 Getting Started
 
@@ -268,71 +259,7 @@ To try the main booking workflow locally:
 8. Confirm the booking.
 9. Check the booking in the student's upcoming bookings and in the instructor and school administration dashboards.
 
-## 🧰 Useful Scripts
-
-### Frontend
-
-Run these commands from the `frontend/` directory:
-
-| Command            | Description                                                  |
-| ------------------ | ------------------------------------------------------------ |
-| `npm run dev`      | Starts the Vite development server.                          |
-| `npm run build`    | Runs the TypeScript checks and creates the production build. |
-| `npm run preview`  | Locally previews the production build.                       |
-| `npm run lint`     | Runs ESLint with the configured automatic fixes.             |
-| `npm run test:e2e` | Runs the configured Playwright end-to-end test command.      |
-
-### Backend
-
-Run these commands from the `backend/` directory:
-
-| Command       | Description                           |
-| ------------- | ------------------------------------- |
-| `npm run dev` | Starts the Express API using Nodemon. |
-
-The backend's `npm test` script is currently a placeholder; an automated backend test suite has not yet been configured.
-
-## 📂 Project Structure
-
-```text
-Driving-Lessons-Booking-Platform/
-│
-├── backend/
-│   ├── database/          # SQLite database setup
-│   ├── routes/            # Authentication, student, instructor,
-│   │                      # school, and booking API routes
-│   ├── server.js          # Express application entry point
-│   └── .env.example       # Backend environment template
-│
-├── frontend/
-│   ├── src/
-│   │   ├── router/        # Vue Router configuration and route guards
-│   │   ├── services/      # API and authentication services
-│   │   └── views/         # Login, registration, and role dashboards
-│   └── .env.example       # Frontend environment template
-│
-├── docs/
-│   ├── BACKLOG.md
-│   ├── features.md
-│   ├── PRODUCT_VISION.md
-│   └── USER_STORIES.md
-│
-├── screenshots/           # Application screenshots used in this README
-└── README.md
-```
-
-## 📚 Project Documentation
-
-Additional product and planning documentation is available in [`docs/`](docs/):
-
-- [Product Vision](docs/PRODUCT_VISION.md)
-- [User Stories](docs/USER_STORIES.md)
-- [Product Features](docs/features.md)
-- [Product Backlog](docs/BACKLOG.md)
-
-## 🚧 Current Scope and Future Improvements
-
-The current MVP focuses on registration, role-based access, instructor approval, instructor discovery, availability checking, and lesson booking.
+## 🚧 Future Improvements
 
 The following capabilities are not part of the current implementation and remain potential future enhancements:
 
@@ -341,12 +268,4 @@ The following capabilities are not part of the current implementation and remain
 - Automated email or in-app notifications and reminders.
 - Instructor reviews and ratings.
 - Analytics and reporting dashboards.
-- Theoretical driving-exam quizzes.
 - External calendar integrations.
-
-## 🔒 Development Notes
-
-- Do not commit `node_modules/`, `.env` files, or local SQLite database files.
-- Use a strong, private `JWT_SECRET` for local development.
-- Use test accounts and sample data when demonstrating the application.
-- Keep the backend and frontend environment configuration separate.
